@@ -321,6 +321,7 @@ body { background: #fff !important; padding: 0 !important; }
 @media(max-width:600px){#growth-portal-modal{padding:5px}#growth-portal-modal .growth-modal-card{max-height:98vh}}
 </style>
 
+
 <meta name="mehr-webapp-url" content="https://script.google.com/macros/s/AKfycbzeCrCX-SC2x2OKzBKtsOx34Y5v_7ckgt3jv80K60B9cpfPZ-jl3dV_MKEqkXtnhaIz/exec"><script id="mehr-api-bootstrap">
 /* این تابع باید حتی در صورت بازشدن فایل ایستا تعریف شود؛ برای GitHub Pages مقدار meta را با نشانی واقعی /exec جایگزین کنید. */
 (function(){
@@ -913,14 +914,14 @@ window.mehrReadJsonResponse = async function(response, context) {
   <section id="debt-auth-strip" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:#edf6f0;border:1px solid #d6e8dc;border-radius:12px;padding:10px 14px;margin-bottom:12px"><span id="debt-current-user-label">ورود اختصاصی کارکنان</span><span id="debt-env-label" style="font-size:12px;font-weight:bold;color:#9a5700;background:#fff4d6;padding:5px 9px;border-radius:7px">محیط آزمایشی / عملیاتی</span><button type="button" onclick="debtShowChangePassword()" style="border:1px solid #b8cdbf;background:#fff;border-radius:8px;padding:7px 12px;color:#0a6b3b">تغییر رمز عبور</button><button type="button" onclick="debtLogout()" style="border:1px solid #b8cdbf;background:#fff;border-radius:8px;padding:7px 12px;color:#8b2c2c">خروج امن</button></section>
   <section style="background:#f5faf7;border:1px solid #d6e8dc;border-radius:14px;padding:18px;margin-bottom:16px">
     <h2 style="margin:0 0 8px;color:#0a4d2e;font-size:20px">سامانه دریافت و آماده‌سازی پرونده‌های مطالبات</h2>
-    <p style="margin:0;color:#52645a;line-height:1.9;font-size:13px">در این بخش فقط اطلاعات خام مطالبات از طریق بارگذاری فایل یا دریافت ایمیل وارد صف بررسی می‌شود. پس از دریافت، داده‌ها تحلیل و اولویت‌بندی می‌شوند. پس از تأیید مدیر استان، پرونده‌ها بر اساس کد شعبه و ظرفیت همیاران فعال همان شعبه به‌صورت خودکار وارد میز کار همیاران می‌شوند؛ حضور رئیس شعبه برای شروع کار لازم نیست.</p>
+    <p style="margin:0;color:#52645a;line-height:1.9;font-size:13px">در این بخش فقط اطلاعات خام مطالبات از طریق بارگذاری فایل یا دریافت ایمیل وارد صف بررسی می‌شود. پس از دریافت، داده‌ها قرنطینه، دسته‌بندی و برای کنترل و تخصیص آماده خواهند شد؛ هیچ پرونده‌ای بدون تأیید به شعبه ارجاع نمی‌شود.</p>
   </section>
   <nav id="debt-main-nav" style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;padding:10px;background:#eef5f0;border-radius:12px">
     <button type="button" onclick="debtShowView('home',this)" class="debt-nav-active">🏠 میزکار من</button>
     <button type="button" onclick="debtShowView('intake',this)">📥 دریافت اطلاعات</button>
     <button type="button" onclick="debtShowView('cases',this)">📂 بانک پرونده‌ها</button>
     <button type="button" onclick="debtShowView('priority',this)">🎯 اولویت و مهلت</button>
-    <button type="button" onclick="debtShowView('tasks',this)">☎️ اقدامات وصول پرونده‌ها</button>
+    <button type="button" onclick="debtShowView('tasks',this)">🗓️ اقدامات و وعده‌ها</button>
     <button type="button" onclick="debtShowView('legal',this)">⚖️ پیگیری حقوقی</button>
     <button type="button" onclick="debtShowView('customer-requests',this)">👤 درخواست‌های مشتریان</button>
     <button type="button" onclick="debtShowView('reports',this)">📊 گزارش عملکرد</button>
@@ -972,10 +973,14 @@ window.mehrReadJsonResponse = async function(response, context) {
   <hr style="margin:18px 0;border:0;border-top:1px solid #e4ebe6"><h3 style="color:#0a4d2e">ثبت پرداخت واقعی</h3><p style="font-size:12px;color:#667;line-height:1.8">پرداخت تا زمان تأیید مدیر وصول، در وضعیت «در انتظار تأیید» می‌ماند و مانده بدهی را کاهش نمی‌دهد. پرداخت‌کننده می‌تواند وام‌گیرنده، ضامن یا شخص ثالث باشد.</p>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px"><input id="debt-pay-case" placeholder="شناسه پرونده"><select id="debt-pay-type"><option>وام‌گیرنده</option><option>ضامن</option><option>شخص ثالث</option></select><input id="debt-pay-payer" placeholder="نام پرداخت‌کننده"><input id="debt-pay-nid" placeholder="کد ملی پرداخت‌کننده"><input id="debt-pay-amount" type="number" min="1" placeholder="مبلغ پرداخت (ریال)"><input id="debt-pay-date" type="date"><input id="debt-pay-receipt" placeholder="شماره رسید / پیگیری"></div><button onclick="debtSavePayment()" style="margin-top:8px;padding:9px 14px;background:#0a6b3b;color:#fff;border:0;border-radius:8px">ثبت پرداخت برای تأیید</button><button onclick="debtLoadPayments()" style="margin:8px;padding:9px 14px;background:#fff;color:#315b46;border:1px solid #9bb8a5;border-radius:8px">مشاهده پرداخت‌های پرونده</button><div id="debt-payments-list" style="margin-top:8px"></div></section>
   <section id="debt-view-priority" class="debt-view" style="background:#fff;border:1px solid #e1e8e3;border-radius:12px;padding:16px"><h3 style="color:#0a4d2e">اولویت‌بندی پرونده‌ها و کنترل مهلت</h3><p style="font-size:12px;color:#667;line-height:1.8">امتیازها صرفاً ابزار مرتب‌سازی عملیاتی هستند و جایگزین طبقه‌بندی رسمی مطالبات یا تصمیم حقوقی نیستند. «روز از آخرین اقدام» با داده موجود محاسبه می‌شود؛ برای SLA قطعی باید تاریخ آخرین اقدام معتبر باشد.</p><button type="button" onclick="debtLoadPriority()" style="padding:9px 14px;background:#0a6b3b;color:#fff;border:0;border-radius:8px">به‌روزرسانی اولویت‌ها</button><div id="debt-priority-list" style="overflow:auto;margin-top:12px">برای مشاهده، به‌روزرسانی را بزنید.</div></section>
-  <section id="debt-view-tasks" class="debt-view" style="background:#fff;border:1px solid #e1e8e3;border-radius:12px;padding:16px"><h3 style="color:#0a4d2e">اقدامات وصول پرونده‌ها</h3><p style="font-size:13px;color:#667;line-height:1.9">پرونده‌های تأییدشده در این فهرست نمایش داده می‌شوند. پرونده را انتخاب کنید تا مشخصات و شماره تماس وام‌گیرنده و ضامن و سوابق اقدامات را ببینید؛ سپس اقدام جدید را ثبت کنید.</p><style>.debt-action-case-card{display:block;width:100%;text-align:right;border:1px solid #d9e6dd;background:#fff;border-radius:11px;padding:12px;margin:6px 0;cursor:pointer;transition:transform .15s,box-shadow .15s}.debt-action-case-card:hover{transform:scale(1.012);box-shadow:0 5px 18px #173d2a20;border-color:#16804d}.debt-action-case-card .debt-hover-contact{font-size:12px;color:#52645a;transition:font-size .15s}.debt-action-case-card:hover .debt-hover-contact{font-size:16px;font-weight:800;color:#075b35}.debt-contact-number{font-size:19px;font-weight:800;direction:ltr;unicode-bidi:plaintext;color:#075b35}.debt-action-case-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px;max-height:390px;overflow:auto;padding:4px}.debt-case-detail-panel{border:2px solid #b8d8c5;background:#f7fbf8;border-radius:12px;padding:14px;margin:12px 0}</style><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input id="debt-action-case-search" placeholder="جست‌وجو با نام، شماره پرونده یا شعبه" oninput="debtRenderActionCases()" style="flex:1;min-width:220px;padding:10px;border:1px solid #cbd9cf;border-radius:8px"><button type="button" onclick="debtLoadActionCases()" style="padding:9px 14px;background:#315b46;color:#fff;border:0;border-radius:8px">به‌روزرسانی فهرست پرونده‌ها</button></div><div id="debt-action-cases-count" style="font-size:12px;color:#667;margin:8px 0">در حال دریافت پرونده‌ها...</div><div id="debt-action-cases-list" class="debt-action-case-grid">در حال دریافت پرونده‌ها...</div><div id="debt-action-case-detail" class="debt-case-detail-panel">برای مشاهده اطلاعات و تماس‌ها، یک پرونده را از فهرست انتخاب کنید.</div><hr style="margin:16px 0;border:0;border-top:1px solid #e4ebe6"><h4 style="color:#0a4d2e">ثبت اقدام / تماس / وعده پرداخت</h4><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px"><select id="debt-task-case" onchange="debtSelectActionCase(this.value)" style="padding:10px;border:1px solid #cbd9cf;border-radius:8px"><option value="">ابتدا پرونده را از فهرست انتخاب کنید</option></select><input id="debt-task-owner" placeholder="مسئول پیگیری"><input id="debt-task-date" type="date"><input id="debt-task-amount" type="number" min="0" placeholder="مبلغ وعده (ریال)"></div><textarea id="debt-task-note" placeholder="شرح تماس، نتیجه مکالمه، وعده پرداخت یا اقدام بعدی" style="width:100%;margin-top:8px;min-height:110px;padding:10px;border:1px solid #cbd9cf;border-radius:8px"></textarea><button onclick="debtSaveTask()" style="margin-top:8px;padding:10px 16px;background:#0a6b3b;color:#fff;border:0;border-radius:8px">ثبت اقدام وصول</button><div id="debt-tasks-list" style="margin-top:12px"></div></section>
+  <section id="debt-view-tasks" class="debt-view" style="background:#fff;border:1px solid #e1e8e3;border-radius:12px;padding:16px"><h3 style="color:#0a4d2e">اقدامات و وعده‌های پرداخت</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px"><input id="debt-task-case" placeholder="شناسه پرونده"><input id="debt-task-owner" placeholder="مسئول پیگیری"><input id="debt-task-date" type="date"><input id="debt-task-amount" type="number" min="0" placeholder="مبلغ وعده (ریال)"></div><textarea id="debt-task-note" placeholder="شرح اقدام یا وعده پرداخت" style="width:100%;margin-top:8px;min-height:75px"></textarea><button onclick="debtSaveTask()" style="margin-top:8px;padding:9px 14px;background:#0a6b3b;color:#fff;border:0;border-radius:8px">ثبت اقدام / وعده</button><div id="debt-tasks-list" style="margin-top:12px"></div></section>
   <section id="debt-view-legal" class="debt-view" style="background:#fff;border:1px solid #e1e8e3;border-radius:12px;padding:16px"><h3 style="color:#0a4d2e">پیگیری حقوقی و وثایق</h3><p style="font-size:13px;color:#667">این بخش برای ثبت ارجاع، وضعیت اقدام حقوقی، تاریخ پیگیری و مستندات است. دسترسی عملیاتی باید در سطح نقش حقوقی محدود شود.</p><button type="button" onclick="debtLoadLegalQueue()" style="background:#0a6b3b;color:#fff;border:0;border-radius:8px;padding:9px 14px">به‌روزرسانی ارجاعات حقوقی</button><div id="debt-legal-list" style="margin-top:12px">برای مشاهده ارجاعات، به‌روزرسانی را بزنید.</div></section>
   <section id="debt-view-customer-requests" class="debt-view" style="background:#fff;border:1px solid #e1e8e3;border-radius:12px;padding:16px"><h3 style="color:#0a4d2e">درخواست‌های ثبت‌شده مشتریان</h3><p style="font-size:12px;color:#667">فقط درخواست‌های واقع در حوزه دسترسی شما نمایش داده می‌شود.</p><button type="button" onclick="debtLoadCustomerRequests()" style="background:#0a6b3b;color:#fff;border:0;border-radius:8px;padding:9px 14px">به‌روزرسانی درخواست‌ها</button><div id="debt-customer-requests-list" style="margin-top:12px">برای مشاهده، به‌روزرسانی را بزنید.</div></section>
-  <section id="debt-view-reports" class="debt-view" style="background:#fff;border:1px solid #e1e8e3;border-radius:12px;padding:16px"><h3 style="color:#0a4d2e">گزارش عملکرد و رتبه‌بندی هوشمند مقدماتی</h3><p style="font-size:12px;color:#667">مبنای رتبه فعلی: فقط پرداخت‌های تأییدشده، پرونده‌های ثبت‌شده و اقدامات ثبت‌شده. برای رتبه‌بندی قطعی باید هدف وصول و دشواری پرونده نیز ثبت شود.</p><button onclick="debtLoadPerformanceReport()" style="margin:10px 0;padding:9px 14px;background:#0a6b3b;color:#fff;border:0;border-radius:8px">محاسبه رتبه‌بندی</button> <button type="button" onclick="debtExportPerformanceExcel()" style="margin:10px 0;padding:9px 14px;background:#315b46;color:#fff;border:0;border-radius:8px">خروجی Excel گزارش عملکرد</button><div id="debt-performance-report">برای محاسبه، دکمه بالا را بزنید.</div><hr><h4>آمار عمومی وصول</h4><div id="debt-report-content">برای مشاهده آمار، داشبورد را به‌روزرسانی کنید.</div></section>
+  <section id="debt-view-reports" class="debt-view" style="background:#fff;border:1px solid #e1e8e3;border-radius:12px;padding:16px"><h3 style="color:#0a4d2e">گزارش جامع مطالبات، اهداف و عملکرد</h3>
+  <div style="background:#f5faf6;border:1px solid #dce9df;border-radius:10px;padding:12px;margin:12px 0"><h4>اهداف سالانه و مبنای نسبت NPL</h4><p style="font-size:12px;color:#52645a">هدف پیش‌فرض نسبت مطالبات غیرجاری: ۰٫۴٪ (کمتر از ۰٫۵٪). برای محاسبه نسبت واقعی، مانده کل تسهیلات استان باید از گزارش رسمی بانک وارد شود؛ بدون مخرج معتبر، سامانه نسبت واقعی را اعلام نمی‌کند.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:8px"><label>کل مانده تسهیلات استان (ریال)<input id="debt-total-portfolio" type="number" min="0" style="width:100%;padding:8px;border:1px solid #ccd9d0;border-radius:7px"></label><label>هدف سالانه سررسیدگذشته (ریال)<input id="debt-target-pastdue" type="number" min="0" style="width:100%;padding:8px;border:1px solid #ccd9d0;border-radius:7px"></label><label>هدف سالانه معوق (ریال)<input id="debt-target-overdue" type="number" min="0" style="width:100%;padding:8px;border:1px solid #ccd9d0;border-radius:7px"></label><label>هدف سالانه مشکوک‌الوصول (ریال)<input id="debt-target-doubtful" type="number" min="0" style="width:100%;padding:8px;border:1px solid #ccd9d0;border-radius:7px"></label></div>
+  <button type="button" onclick="debtSaveTargets()" style="margin-top:9px;padding:9px 14px;background:#0a6b3b;color:white;border:0;border-radius:8px">ذخیره اهداف و مبنای محاسبه</button><button type="button" onclick="debtLoadManagementReport()" style="margin:9px;padding:9px 14px;background:#315b46;color:white;border:0;border-radius:8px">محاسبه گزارش جامع</button><div id="debt-management-report" style="margin-top:10px">برای مشاهده گزارش جامع، محاسبه را بزنید.</div></div>
+  <h3 style="color:#0a4d2e">رتبه‌بندی عملکرد شعب و کارکنان</h3><p style="font-size:12px;color:#667">مبنای رتبه فعلی: فقط پرداخت‌های تأییدشده، پرونده‌های ثبت‌شده و اقدامات ثبت‌شده. برای رتبه‌بندی قطعی باید هدف وصول و دشواری پرونده نیز ثبت شود.</p><button onclick="debtLoadPerformanceReport()" style="margin:10px 0;padding:9px 14px;background:#0a6b3b;color:#fff;border:0;border-radius:8px">محاسبه رتبه‌بندی</button> <button type="button" onclick="debtExportPerformanceExcel()" style="margin:10px 0;padding:9px 14px;background:#315b46;color:#fff;border:0;border-radius:8px">خروجی Excel گزارش عملکرد</button><div id="debt-performance-report">برای محاسبه، دکمه بالا را بزنید.</div><hr><h4>آمار عمومی وصول</h4><div id="debt-report-content">برای مشاهده آمار، داشبورد را به‌روزرسانی کنید.</div></section>
   <section id="debt-view-settings" class="debt-view" style="background:#fff;border:1px solid #e1e8e3;border-radius:12px;padding:16px"><h3 style="color:#0a4d2e">راهنما و تنظیمات دریافت</h3><p style="line-height:1.9;font-size:13px">دریافت ایمیل از صندوقی انجام می‌شود که حساب مجاز Google Apps Script به آن دسترسی Gmail داشته باشد. ثبت آدرس ایمیل به‌تنهایی به معنی دسترسی به صندوق نیست. برای Excel در پردازش سمت سرور، سرویس پیشرفته Google Drive API باید در پروژه فعال باشد؛ فایل‌های اصلی در قرنطینه نگهداری می‌شوند و تا تأیید مسئول، مبنای اقدام قرار نمی‌گیرند.</p></section>
 </div>
 
@@ -4592,7 +4597,6 @@ async function debtSubmitLogin(){
   const label=document.getElementById('debt-current-user-label');if(label)label.textContent='کاربر واردشده: '+((r.user&&r.user.displayName)||u)+' · نقش: '+((r.user&&r.user.role)||'');
   const env=document.getElementById('debt-env-label');if(env)env.textContent=r.environment==='TEST'?'محیط آزمایشی':'محیط عملیاتی';
   if(r.user&&r.user.mustChangePassword){debtShowChangePassword(true);return;}
-  debtApplyRoleWorkspace_(r.user||{});
   const tab=document.getElementById('debt-intake-tab-btn');switchTab('debt-intake',tab);
  }catch(e){msg.textContent=e.message||'ارتباط با سرور برقرار نشد.';}finally{btn.disabled=false;btn.textContent='ورود امن';}
 }
@@ -4648,40 +4652,12 @@ function debtExportCasesExcel(){if(!window.XLSX){alert('کتابخانه Excel �
 function debtExportPerformanceExcel(){if(!window.XLSX){alert('کتابخانه Excel بارگذاری نشده است.');return;}debtApi_({action:'debtGetPerformanceReport'}).then(r=>{if(!r.success)throw new Error(r.error||'خطا');const d=r.report||{},wb=XLSX.utils.book_new();const make=(arr)=>Array.isArray(arr)?arr.map(x=>({'رتبه':x.rank,'نام':x.name,'مبلغ وصول تأییدشده':x.collected,'تعداد پرونده':x.cases,'تعداد اقدام':x.tasks,'مانده فعلی':x.openBalance})):[];XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(make(d.branchRanking)),'رتبه‌بندی شعب');XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(make(d.ownerRanking)),'رتبه‌بندی همیاران');XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['مجموع وصول تأییدشده',d.totalApproved||0],['تاریخ تهیه',d.generatedAt||'']]),'خلاصه');XLSX.writeFile(wb,'Mehr_Debt_Performance_'+new Date().toISOString().slice(0,10)+'.xlsx');}).catch(e=>alert('گزارش Excel تهیه نشد: '+e.message));}
 
 function debtEsc_(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-
-function debtApplyRoleWorkspace_(u){
- const role=String(u.role||'');
- const allowed={
-  admin:['home','intake','cases','priority','tasks','legal','customer-requests','reports','settings'],
-  province_manager:['home','intake','cases','priority','tasks','legal','customer-requests','reports','settings'],
-  province_deputy:['home','intake','cases','priority','tasks','legal','reports'],
-  branch_manager:['home','cases','priority','tasks','reports'],
-  branch_helper:['home','tasks'],
-  legal:['home','cases','legal','tasks','reports']
- };
- const visible=allowed[role]||['home'];
- document.querySelectorAll('#debt-main-nav button').forEach(b=>{const m=b.getAttribute('onclick')||'',v=(m.match(/debtShowView\('([^']+)'/)||[])[1];b.style.display=visible.includes(v)?'':'none';});
- document.querySelectorAll('#panel-debt-intake .debt-view').forEach(v=>{const name=v.id.replace('debt-view-','');v.style.display='none';});
- const landing=role==='branch_helper'?'tasks':'home';
- debtShowView(landing,document.querySelector('#debt-main-nav button[onclick*="debtShowView(\''+landing+'\'"]'));
- const title=document.querySelector('#panel-debt-intake h2');
- if(title){const labels={admin:'مرکز فرماندهی مدیریت وصول مطالبات',province_manager:'میز مدیریت و رصد مطالبات استان',province_deputy:'میز نظارت معاونت استان',branch_manager:'میز رصد رئیس شعبه ـ مشاهده‌گر',branch_helper:'میز کار همیار مطالبات',legal:'میز پیگیری حقوقی'};title.textContent=labels[role]||'سامانه مدیریت وصول مطالبات';}
- const intro=document.querySelector('#panel-debt-intake section[style*="background:#f5faf7"] p');
- if(intro&&role==='branch_helper')intro.textContent='پرونده‌های تخصیص‌یافته به شما به‌صورت خودکار نمایش داده می‌شوند. پرونده جدید وارد نکنید؛ پرونده را انتخاب و اقدام وصول را ثبت کنید.';
- if(intro&&role==='branch_manager')intro.textContent='این میز برای مشاهده و رصد آمار و پرونده‌های شعبه است. عملیات همیاران بدون نیاز به ورود یا تأیید شما ادامه دارد.';
-}
-
-function debtShowView(name,btn){document.querySelectorAll('#panel-debt-intake .debt-view').forEach(x=>x.style.display='none');const el=document.getElementById('debt-view-'+name);if(el)el.style.display='block';document.querySelectorAll('#debt-main-nav button').forEach(x=>x.classList.remove('debt-nav-active'));if(btn)btn.classList.add('debt-nav-active');if(name==='home'||name==='reports')debtLoadDashboard();if(name==='cases')debtLoadCases();if(name==='priority')debtLoadPriority();if(name==='tasks'){debtLoadActionCases();debtLoadTasks();}if(name==='legal')debtLoadLegalQueue();if(name==='intake')loadDebtIntakeQueue();if(name==='customer-requests')debtLoadCustomerRequests();}
+function debtShowView(name,btn){document.querySelectorAll('#panel-debt-intake .debt-view').forEach(x=>x.style.display='none');const el=document.getElementById('debt-view-'+name);if(el)el.style.display='block';document.querySelectorAll('#debt-main-nav button').forEach(x=>x.classList.remove('debt-nav-active'));if(btn)btn.classList.add('debt-nav-active');if(name==='home'||name==='reports')debtLoadDashboard();if(name==='cases')debtLoadCases();if(name==='priority')debtLoadPriority();if(name==='tasks')debtLoadTasks();if(name==='legal')debtLoadLegalQueue();if(name==='intake')loadDebtIntakeQueue();if(name==='customer-requests')debtLoadCustomerRequests();}
 function debtLoadDashboard(){const box=document.getElementById('debt-dashboard-cards');if(!box)return;box.innerHTML='<div class="debt-stat">در حال دریافت آمار...</div>';debtApi_({action:'debtGetDashboard'}).then(r=>{if(!r.success)throw new Error(r.error||'خطا');const d=r.stats||{};const items=[['پرونده‌های ورودی',d.intake||0],['اقدامات ثبت‌شده',d.tasks||0],['وعده‌های پرداخت',d.promises||0],['ارجاعات حقوقی',d.legal||0]];box.innerHTML=items.map(x=>'<div class="debt-stat">'+x[0]+'<b>'+debtEsc_(x[1])+'</b></div>').join('');const a=document.getElementById('debt-dashboard-alerts');if(a)a.textContent=d.pending?'تعداد '+d.pending+' ورودی در انتظار بررسی است.':'موردی در صف ورودی ثبت نشده است.';const rep=document.getElementById('debt-report-content');if(rep)rep.innerHTML=items.map(x=>'<p>'+x[0]+': <b>'+debtEsc_(x[1])+'</b></p>').join('');}).catch(e=>{box.textContent='خطا در دریافت آمار: '+e.message;});}
 function debtLoadCases(){const b=document.getElementById('debt-cases-list');if(!b)return;b.textContent='در حال دریافت...';const u=JSON.parse(sessionStorage.getItem('debtSessionUser')||'{}');debtApi_({action:'debtGetCases'}).then(r=>{if(!r.success)throw new Error(r.error||'خطا');if(!r.items.length){b.textContent='هنوز پرونده ساختاریافته‌ای ثبت نشده است. ورودی‌ها ابتدا باید کنترل و تأیید شوند.';return;}b.innerHTML='<table style="width:100%;min-width:850px;border-collapse:collapse"><tr style="background:#f1f7f3"><th>شناسه</th><th>شماره تسهیلات</th><th>شعبه</th><th>مانده بدهی</th><th>وضعیت</th><th>عملیات</th></tr>'+r.items.map(x=>'<tr style="border-top:1px solid #e4ece6"><td>'+debtEsc_(x.id)+'</td><td>'+debtEsc_(x.facility)+'</td><td>'+debtEsc_(x.branch)+'</td><td>'+debtEsc_(x.balance)+'</td><td>'+debtEsc_(x.status)+'</td><td><button type="button" onclick="debtOpenCase(\''+debtEsc_(x.id)+'\')">مشاهده و بررسی</button>'+(u.role==='admin'||u.role==='province_manager'?' <button type="button" onclick="debtVoidCase(\''+debtEsc_(x.id)+'\')" style="color:#a22">ابطال</button>':'')+'</td></tr>').join('')+'</table><div id="debt-case-detail" style="margin-top:12px"></div>';}).catch(e=>b.textContent='خطا: '+e.message);}
-function debtOpenCase(id){const b=document.getElementById('debt-case-detail');if(!b)return;b.textContent='در حال دریافت تاریخچه پرونده...';debtApi_({action:'debtGetCaseDetail',caseId:id}).then(r=>{if(!r.success)throw new Error(r.error||'خطا');const c=r.case||{};let h='<div style="border:1px solid #dbe6de;border-radius:10px;padding:12px"><h4>پرونده '+debtEsc_(c.id)+'</h4><p>تسهیلات: '+debtEsc_(c.facility)+' · مشتری: '+debtEsc_(c.customer)+' · شعبه: '+debtEsc_(c.branch)+'</p><p>مانده جاری: <b>'+debtEsc_(c.balance)+'</b> · طبقه: '+debtEsc_(c.category)+' · وضعیت: '+debtEsc_(c.status)+'</p><p>اولویت: '+debtEsc_(r.priority.rank)+' ('+debtEsc_(r.priority.score)+') · SLA: '+debtEsc_(r.sla.level)+' · روز از اقدام: '+debtEsc_(r.sla.daysSinceAction===null?'نامشخص':r.sla.daysSinceAction)+'</p><h5>تاریخچه فایل‌ها و مانده‌ها</h5>'+(r.snapshots||[]).map(x=>'<div style="border-top:1px solid #eee;padding:5px">'+debtEsc_(x.date)+' · '+debtEsc_(x.fileName)+' · مانده '+debtEsc_(x.balance)+' · '+debtEsc_(x.category)+'</div>').join('')+'<h5>اقدامات و وعده‌ها</h5>'+(r.tasks||[]).map(x=>'<div style="border-top:1px solid #eee;padding:5px">'+debtEsc_(x.created)+' · '+debtEsc_(x.note)+' · موعد '+debtEsc_(x.due)+' · وضعیت '+debtEsc_(x.status)+'</div>').join('')+'<h5>ضامنان و وثایق ثبت‌شده</h5>'+(r.guarantors||[]).map(x=>'<div style="border-top:1px solid #eee;padding:5px">'+debtEsc_(x.name)+' · '+debtEsc_(x.type)+' · '+debtEsc_(x.note)+'</div>').join('')+'<h5>پرداخت‌ها</h5>'+(r.payments||[]).map(x=>'<div style="border-top:1px solid #eee;padding:5px">'+debtEsc_(x.date)+' · '+debtEsc_(x.amount)+' · '+debtEsc_(x.status)+'</div>').join('')+'<h5>ارجاعات حقوقی</h5>'+(r.legal||[]).map(x=>'<div style="border-top:1px solid #eee;padding:5px">'+debtEsc_(x.id)+' · '+debtEsc_(x.status)+' · '+debtEsc_(x.reason)+'</div>').join('')+'<h5>سوابق عملیات</h5>'+(r.audit||[]).map(x=>'<div style="border-top:1px solid #eee;padding:5px">'+debtEsc_(x.at)+' · '+debtEsc_(x.action)+' · '+debtEsc_(x.detail)+'</div>').join('')+'</div>';b.innerHTML=h;}).catch(e=>b.textContent='خطا در مشاهده پرونده: '+e.message);}
+function debtTelHref_(raw){var s=String(raw||'').replace(/[۰-۹]/g,function(c){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(c);}).replace(/[٠-٩]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'.indexOf(c);}).replace(/[^0-9+]/g,'');if(/^9\d{9}$/.test(s))s='0'+s;if(/^\d{8}$/.test(s))s='0131'+s;if(/^\d{10}$/.test(s)&&s.charAt(0)!=='0')s='0'+s;return s;}
+function debtOpenCase(id){const b=document.getElementById('debt-case-detail');if(!b)return;b.textContent='در حال دریافت تاریخچه پرونده...';debtApi_({action:'debtGetCaseDetail',caseId:id}).then(r=>{if(!r.success)throw new Error(r.error||'خطا');const c=r.case||{};let h='<div style="border:1px solid #dbe6de;border-radius:10px;padding:12px"><h4>پرونده '+debtEsc_(c.id)+'</h4><p>تسهیلات: '+debtEsc_(c.facility)+' · مشتری: '+debtEsc_(c.customer)+' · شعبه: '+debtEsc_(c.branch)+'</p><p>تماس مستقیم: '+(c.mobile?'<a href="tel:'+debtTelHref_(c.mobile)+'" style="display:inline-block;padding:6px 10px;background:#e8f5ec;border-radius:7px;margin:3px">تماس همراه '+debtEsc_(c.mobile)+'</a>':'')+(c.landline?'<a href="tel:'+debtTelHref_(c.landline)+'" style="display:inline-block;padding:6px 10px;background:#e8f5ec;border-radius:7px;margin:3px">تماس ثابت '+debtEsc_(c.landline)+'</a>':'')+(!c.mobile&&!c.landline?'شماره تماس در فایل ورودی موجود نیست':'')+'</p><p>مانده جاری: <b>'+debtEsc_(c.balance)+'</b> · طبقه: '+debtEsc_(c.category)+' · وضعیت: '+debtEsc_(c.status)+'</p><p>اولویت: '+debtEsc_(r.priority.rank)+' ('+debtEsc_(r.priority.score)+') · SLA: '+debtEsc_(r.sla.level)+' · روز از اقدام: '+debtEsc_(r.sla.daysSinceAction===null?'نامشخص':r.sla.daysSinceAction)+'</p><h5>تاریخچه فایل‌ها و مانده‌ها</h5>'+(r.snapshots||[]).map(x=>'<div style="border-top:1px solid #eee;padding:5px">'+debtEsc_(x.date)+' · '+debtEsc_(x.fileName)+' · مانده '+debtEsc_(x.balance)+' · '+debtEsc_(x.category)+'</div>').join('')+'<h5>اقدامات و وعده‌ها</h5>'+(r.tasks||[]).map(x=>'<div style="border-top:1px solid #eee;padding:5px">'+debtEsc_(x.created)+' · '+debtEsc_(x.note)+' · موعد '+debtEsc_(x.due)+' · وضعیت '+debtEsc_(x.status)+'</div>').join('')+'<h5>ضامنان و وثایق ثبت‌شده</h5>'+(r.guarantors||[]).map(x=>'<div style="border-top:1px solid #eee;padding:5px">'+debtEsc_(x.name)+' · '+debtEsc_(x.type)+' · '+debtEsc_(x.note)+'</div>').join('')+'<h5>پرداخت‌ها</h5>'+(r.payments||[]).map(x=>'<div style="border-top:1px solid #eee;padding:5px">'+debtEsc_(x.date)+' · '+debtEsc_(x.amount)+' · '+debtEsc_(x.status)+'</div>').join('')+'<h5>ارجاعات حقوقی</h5>'+(r.legal||[]).map(x=>'<div style="border-top:1px solid #eee;padding:5px">'+debtEsc_(x.id)+' · '+debtEsc_(x.status)+' · '+debtEsc_(x.reason)+'</div>').join('')+'<h5>سوابق عملیات</h5>'+(r.audit||[]).map(x=>'<div style="border-top:1px solid #eee;padding:5px">'+debtEsc_(x.at)+' · '+debtEsc_(x.action)+' · '+debtEsc_(x.detail)+'</div>').join('')+'</div>';b.innerHTML=h;}).catch(e=>b.textContent='خطا در مشاهده پرونده: '+e.message);}
 function debtVoidCase(id){const reason=debtAskReason_('ابطال پرونده '+id);if(!reason)return;if(!confirm('پرونده با حفظ سابقه از وضعیت فعال خارج شود؟'))return;debtApi_({action:'debtVoidCase',caseId:id,reason:reason}).then(r=>{if(!r.success)throw new Error(r.error||'خطا');alert(r.message);debtLoadCases();}).catch(e=>alert('ابطال انجام نشد: '+e.message));}
-let debtActionCasesCache_=[];
-function debtLoadActionCases(){const box=document.getElementById('debt-action-cases-list'),count=document.getElementById('debt-action-cases-count'),sel=document.getElementById('debt-task-case');if(!box)return;box.textContent='در حال دریافت پرونده‌ها...';if(count)count.textContent='در حال دریافت...';debtApi_({action:'debtGetCases'}).then(r=>{if(!r.success)throw new Error(r.error||'خطا در دریافت پرونده‌ها');debtActionCasesCache_=Array.isArray(r.items)?r.items:[];if(sel){const keep=sel.value;sel.innerHTML='<option value="">انتخاب پرونده از فهرست</option>'+debtActionCasesCache_.map(c=>'<option value="'+debtEsc_(c.id)+'">'+debtEsc_(c.id)+' | '+debtEsc_(c.customer||'نامشخص')+' | شعبه '+debtEsc_(c.branch)+'</option>').join('');if(keep&&debtActionCasesCache_.some(c=>String(c.id)===keep))sel.value=keep;}if(count)count.textContent='تعداد پرونده‌های قابل اقدام در محدوده دسترسی شما: '+debtActionCasesCache_.length;if(!debtActionCasesCache_.length){box.innerHTML='<div style="padding:16px;border:1px dashed #cbd9cf;border-radius:10px;background:#fafcfb;line-height:2">در حال حاضر پرونده تأییدشده‌ای در بانک پرونده‌ها برای محدوده دسترسی شما وجود ندارد. ابتدا از بخش «دریافت اطلاعات»، فایل بانگ را بارگذاری و کنترل کنید و پس از تأیید مدیر، پرونده‌ها در این فهرست ظاهر می‌شوند. ورودی خام و تأییدنشده عمداً وارد صف اقدام نمی‌شود.</div>';return;}debtRenderActionCases();}).catch(e=>{box.textContent='خطا در دریافت فهرست پرونده‌ها: '+e.message;if(count)count.textContent='دریافت پرونده ناموفق بود.';});}
-function debtRenderActionCases(){const box=document.getElementById('debt-action-cases-list');if(!box)return;const q=String((document.getElementById('debt-action-case-search')||{}).value||'').trim().toLowerCase();const rows=debtActionCasesCache_.filter(c=>[c.id,c.facility,c.customer,c.branch,c.status].join(' ').toLowerCase().indexOf(q)>=0);if(!rows.length){box.innerHTML='<div style="padding:12px;color:#667">پرونده‌ای با این عبارت پیدا نشد.</div>';return;}box.innerHTML=rows.map(c=>{const tip='وام‌گیرنده: '+(c.customer||'—')+' | تماس: '+(c.borrowerPhone||'ثبت نشده')+' | ضامن: '+(c.guarantorNames||'ثبت نشده')+' | تماس ضامن: '+(c.guarantorPhone||'ثبت نشده');return '<button type="button" class="debt-action-case-card" data-case-id="'+debtEsc_(c.id)+'" title="'+debtEsc_(tip)+'"><div style="display:flex;justify-content:space-between;gap:8px"><b>'+debtEsc_(c.customer||'نام مشتری ثبت نشده')+'</b><span style="font-size:11px;background:#e7f3eb;padding:3px 7px;border-radius:8px">'+debtEsc_(c.status||'جدید')+'</span></div><div style="font-size:12px;color:#667;margin-top:5px">پرونده: '+debtEsc_(c.id)+' · شعبه: '+debtEsc_(c.branch)+'</div><div style="font-size:13px;margin-top:5px">مانده: <b>'+debtEsc_(c.balance)+'</b> ریال</div><div class="debt-hover-contact" style="margin-top:5px">تماس وام‌گیرنده: '+debtEsc_(c.borrowerPhone||'در اطلاعات منبع ثبت نشده')+'</div><div class="debt-hover-contact">تماس ضامن: '+debtEsc_(c.guarantorPhone||'در اطلاعات منبع ثبت نشده')+'</div></button>';}).join('');box.querySelectorAll('[data-case-id]').forEach(b=>b.addEventListener('click',()=>debtSelectActionCase(b.getAttribute('data-case-id'))));}
-function debtPhoneLink_(phone){const raw=String(phone||'').trim();if(!raw)return '<span style="color:#888">در اطلاعات پرونده ثبت نشده</span>';const n=raw.replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[^0-9+]/g,'');return '<a class="debt-contact-number" href="tel:'+debtEsc_(n)+'">'+debtEsc_(raw)+'</a>';}
-function debtSelectActionCase(id){const c=debtActionCasesCache_.find(x=>String(x.id)===String(id));const detail=document.getElementById('debt-action-case-detail'),sel=document.getElementById('debt-task-case');if(!c||!detail)return;if(sel)sel.value=c.id;detail.innerHTML='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px"><div><b>نام وام‌گیرنده</b><div>'+debtEsc_(c.customer||'—')+'</div><small>شماره پرونده: '+debtEsc_(c.id)+'</small></div><div><b>شماره تسهیلات</b><div>'+debtEsc_(c.facility||'—')+'</div><small>شعبه: '+debtEsc_(c.branch||'—')+'</small></div><div><b>وضعیت و مانده</b><div>'+debtEsc_(c.status||'—')+'</div><b>'+debtEsc_(c.balance||'0')+' ریال</b></div><div><b>تماس وام‌گیرنده</b><div>'+debtPhoneLink_(c.borrowerPhone)+'</div></div><div><b>نام ضامن/ضامنین</b><div>'+debtEsc_(c.guarantorNames||'در اطلاعات منبع ثبت نشده')+'</div></div><div><b>تماس ضامن/ضامنین</b><div>'+debtPhoneLink_(c.guarantorPhone)+'</div></div></div><div id="debt-action-case-history" style="margin-top:12px">در حال دریافت سوابق پرونده...</div>';debtApi_({action:'debtGetCaseDetail',caseId:c.id}).then(r=>{if(!r.success)throw new Error(r.error||'خطا');const b=document.getElementById('debt-action-case-history');if(!b)return;const gs=r.guarantors||[],tasks=r.tasks||[];let ghtml=gs.length?gs.map(x=>'<div style="padding:6px 0;border-top:1px solid #e2ebe5">'+debtEsc_(x.name)+' · '+debtEsc_(x.type)+' · '+debtPhoneLink_(x.phone)+'</div>').join(''):'<div style="color:#777">ضامن تکمیلی در سامانه ثبت نشده است.</div>';let thtml=tasks.length?tasks.map(x=>'<div style="padding:7px 0;border-top:1px solid #e2ebe5"><b>'+debtEsc_(x.created||x.due||'')+'</b> · '+debtEsc_(x.owner)+'<div>'+debtEsc_(x.note)+'</div><small>وعده: '+debtEsc_(x.amount||0)+' ریال · وضعیت: '+debtEsc_(x.status||'باز')+'</small></div>').join(''):'<div style="color:#777">برای این پرونده هنوز اقدامی ثبت نشده است.</div>';b.innerHTML='<h4>سوابق تماس و اقدامات قبلی</h4>'+thtml+'<h4 style="margin-top:12px">اطلاعات ضامنان ثبت‌شده تکمیلی</h4>'+ghtml+'<section style="margin-top:14px;padding:12px;background:#fff;border:1px solid #cbded1;border-radius:10px"><h4>صدور اخطاریه و نامه اجرای ثبت</h4><label>مهلت پرداخت (شمسی)</label><input id="debt-letter-deadline" placeholder="۱۴۰۵/۰۹/۲۰" style="padding:8px;border:1px solid #ccd9d0;border-radius:7px;margin:5px;width:150px"><div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:8px"><button type="button" onclick="debtIssueCaseLetters(\''+debtEsc_(c.id)+'\',\'NOTICE_BORROWER\')" style="background:#0a6b3b;color:white;border:0;border-radius:7px;padding:9px">صدور اخطاریه وام‌گیرنده</button><button type="button" onclick="debtIssueCaseLetters(\''+debtEsc_(c.id)+'\',\'NOTICE_GUARANTORS\')" style="background:#0a6b3b;color:white;border:0;border-radius:7px;padding:9px">اخطاریه جداگانه ضامنین</button><button type="button" onclick="debtIssueCaseLetters(\''+debtEsc_(c.id)+'\',\'REGISTRY_REFERRAL\')" style="background:#7a4b16;color:white;border:0;border-radius:7px;padding:9px">پیش‌نویس نامه اجرای ثبت</button></div><button type="button" id="debt-set-branch-email" style="margin-top:8px;background:#315b46;color:#fff;border:0;border-radius:7px;padding:8px" '+(['admin','province_manager'].includes((JSON.parse(sessionStorage.getItem('debtSessionUser')||'{}')).role)?'':'hidden')+'>ثبت/اصلاح ایمیل رسمی شعبه</button><div id="debt-letter-history" style="margin-top:10px;font-size:12px">در حال دریافت سوابق نامه‌ها...</div></section>';var eb=document.getElementById('debt-set-branch-email');if(eb)eb.onclick=function(){debtSetBranchEmail(c.branch);};debtLoadLetterHistory(c.id);}).catch(e=>{const b=document.getElementById('debt-action-case-history');if(b)b.textContent='دریافت سوابق پرونده با خطا مواجه شد: '+e.message;});}
-
 function debtSaveTask(){const d={action:'debtSaveTask',caseId:document.getElementById('debt-task-case').value,owner:document.getElementById('debt-task-owner').value,due:document.getElementById('debt-task-date').value,amount:document.getElementById('debt-task-amount').value,note:document.getElementById('debt-task-note').value};if(!d.caseId||!d.note){alert('شناسه پرونده و شرح اقدام الزامی است.');return;}debtApi_(d).then(r=>{if(!r.success)throw new Error(r.error||'خطا');alert('اقدام ثبت شد.');debtLoadTasks();debtLoadPriority();}).catch(e=>alert('ثبت انجام نشد: '+e.message));}
 function debtLoadTasks(){const b=document.getElementById('debt-tasks-list');if(!b)return;b.textContent='در حال دریافت...';const u=JSON.parse(sessionStorage.getItem('debtSessionUser')||'{}');debtApi_({action:'debtGetTasks'}).then(r=>{if(!r.success)throw new Error(r.error||'خطا');b.innerHTML=r.items.length?r.items.map(x=>'<div style="border-top:1px solid #e5ece7;padding:9px 0"><b>'+debtEsc_(x.caseId)+'</b> · '+debtEsc_(x.owner)+' · موعد '+debtEsc_(x.due)+' · '+debtEsc_(x.status)+'<div>'+debtEsc_(x.note)+'</div><small>وعده: '+debtEsc_(x.amount)+' ریال · ثبت: '+debtEsc_(x.created)+'</small><div>'+(x.status==='باز'?'<button type="button" onclick="debtCompleteTask(\''+debtEsc_(x.id)+'\')">ثبت انجام اقدام</button>':'')+(['admin','province_manager','branch_manager'].includes(u.role)&&x.status!=='باطل‌شده'?' <button type="button" onclick="debtVoidTask(\''+debtEsc_(x.id)+'\')" style="color:#a22">ابطال با ثبت علت</button>':'')+'</div></div>').join(''):'هنوز اقدامی ثبت نشده است.';}).catch(e=>b.textContent='خطا: '+e.message);}
 function debtCompleteTask(id){if(!confirm('انجام این اقدام ثبت شود؟'))return;debtApi_({action:'debtCompleteTask',taskId:id}).then(r=>{if(!r.success)throw new Error(r.error||'خطا');alert(r.message);debtLoadTasks();debtLoadPriority();}).catch(e=>alert('ثبت انجام اقدام ناموفق بود: '+e.message));}
@@ -4694,10 +4670,6 @@ function debtSavePayment(){const d={action:'debtSavePayment',caseId:document.get
 function debtLoadPayments(){const id=document.getElementById('debt-pay-case').value||document.getElementById('debt-guar-case').value,b=document.getElementById('debt-payments-list');if(!id){alert('شناسه پرونده را وارد کنید.');return;}b.textContent='در حال دریافت...';debtApi_({action:'debtGetPayments',caseId:id}).then(r=>{if(!r.success)throw new Error(r.error||'خطا');b.innerHTML=r.items.length?r.items.map(x=>'<div style="padding:8px;border-top:1px solid #e5ece7"><b>'+debtEsc_(x.payer)+'</b> · '+debtEsc_(x.payerType)+' · مبلغ '+debtEsc_(x.amount)+' · '+debtEsc_(x.date)+' · '+debtEsc_(x.status)+' · رسید: '+debtEsc_(x.receipt)+(x.status==='در انتظار تأیید'?' <button type="button" onclick="debtApprovePayment(\''+debtEsc_(x.id)+'\')" style="margin:6px;padding:5px 9px;background:#0a6b3b;color:white;border:0;border-radius:6px">تأیید پرداخت</button>':'')+'</div>').join(''):'پرداختی برای این پرونده ثبت نشده است.';}).catch(e=>b.textContent='خطا: '+e.message);}
 function debtLoadPerformanceReport(){const box=document.getElementById('debt-performance-report');if(!box)return;box.textContent='در حال محاسبه...';debtApi_({action:'debtGetPerformanceReport'}).then(r=>{if(!r.success)throw new Error(r.error||'خطا');const d=r.report||{};const fmt=n=>Number(n||0).toLocaleString('fa-IR');const table=(title,rows)=>'<h4 style="color:#0a4d2e">'+title+'</h4>'+(rows&&rows.length?'<div style="overflow:auto"><table style="width:100%;border-collapse:collapse;min-width:560px"><tr style="background:#f1f7f3"><th>رتبه</th><th>نام</th><th>مبلغ وصول تأییدشده</th><th>پرونده</th><th>اقدام</th><th>مانده فعلی</th></tr>'+rows.map(x=>'<tr style="border-top:1px solid #e4ece6"><td>'+fmt(x.rank)+'</td><td>'+debtEsc_(x.name)+'</td><td>'+fmt(x.collected)+'</td><td>'+fmt(x.cases)+'</td><td>'+fmt(x.tasks)+'</td><td>'+fmt(x.openBalance)+'</td></tr>').join('')+'</table></div>':'<p>داده کافی برای رتبه‌بندی ثبت نشده است.</p>');box.innerHTML='<p><b>مجموع وصول تأییدشده:</b> '+fmt(d.totalApproved)+' <small>· '+debtEsc_(d.generatedAt||'')+'</small></p>'+table('رتبه‌بندی شعب',d.branchRanking)+table('رتبه‌بندی مسئولان پرونده',d.ownerRanking)+'<div style="margin-top:12px;padding:12px;background:#fff8e8;border:1px solid #f0dfb7;border-radius:8px"><b>محدودیت‌های گزارش</b><ul>'+(d.limitations||[]).map(x=>'<li>'+debtEsc_(x)+'</li>').join('')+'</ul></div>';}).catch(e=>box.textContent='خطا در محاسبه گزارش: '+e.message);}
 function debtApprovePayment(id){const u=JSON.parse(sessionStorage.getItem('debtSessionUser')||'{}');if(!['admin','province_manager'].includes(u.role)){alert('تأیید پرداخت فقط برای مدیر سامانه یا مدیر استان مجاز است.');return;}if(!confirm('پس از تأیید، مانده بدهی پرونده کاهش می‌یابد. ادامه می‌دهید؟'))return;debtApi_({action:'debtApprovePayment',paymentId:id}).then(r=>{if(!r.success)throw new Error(r.error||'خطا');alert('پرداخت تأیید شد. مانده جدید: '+r.newBalance);debtLoadPayments();debtLoadCases();debtLoadPriority();}).catch(e=>alert('تأیید انجام نشد: '+e.message));}
-
-async function debtIssueCaseLetters(caseId,kind){try{var deadline=(document.getElementById('debt-letter-deadline')||{}).value||'';if(kind!=='REGISTRY_REFERRAL'&&!deadline){alert('مهلت پرداخت را به تاریخ شمسی وارد کنید.');return;}var msg=kind==='REGISTRY_REFERRAL'?'پیش‌نویس ارجاع اجرای ثبت برای بررسی حقوقی به ایمیل رسمی شعبه ارسال می‌شود؛ اقدام ثبتی خودکار انجام نمی‌شود.':'PDF اخطاریه مخاطب(ها) به ایمیل رسمی شعبه ارسال می‌شود تا چاپ و ابلاغ شود.';if(!confirm(msg+' ادامه می‌دهید؟'))return;var r=await debtApi_({action:'debtIssueLetters',caseId:caseId,kind:kind,deadline:deadline});if(!r.success)throw new Error(r.error||'صدور نامه ناموفق بود.');alert(r.message+'\nایمیل شعبه: '+r.email+'\nشناسه نامه: '+(r.ids||[]).join('، '));debtLoadLetterHistory(caseId);}catch(e){alert(e.message);}}
-async function debtSetBranchEmail(branch){var email=prompt('ایمیل رسمی و تأییدشده شعبه '+branch+' را وارد کنید:');if(email===null)return;try{var r=await debtApi_({action:'debtSaveBranchEmail',branch:branch,email:email});if(!r.success)throw new Error(r.error||'ذخیره انجام نشد.');alert(r.message);}catch(e){alert(e.message);}}
-async function debtLoadLetterHistory(caseId){var box=document.getElementById('debt-letter-history');if(!box)return;try{var r=await debtApi_({action:'debtGetLetterHistory',caseId:caseId});if(!r.success)throw new Error(r.error||'خطا');box.innerHTML=r.items.length?'<b>سوابق نامه‌ها</b>'+r.items.map(x=>'<div style="border-top:1px solid #e5ece7;padding:6px 0">'+debtEsc_(x.kind)+' · '+debtEsc_(x.recipient)+' · '+debtEsc_(x.status)+' · '+debtEsc_(x.created)+' · شناسه '+debtEsc_(x.id)+'</div>').join(''):'هنوز نامه‌ای برای این پرونده صادر نشده است.';}catch(e){box.textContent='دریافت سوابق نامه‌ها: '+e.message;}}
 function debtLoadPriority(){const b=document.getElementById('debt-priority-list');if(!b)return;b.textContent='در حال محاسبه...';debtApi_({action:'debtGetWorklist'}).then(r=>{if(!r.success)throw new Error(r.error||'خطا');if(!r.items.length){b.textContent='پرونده‌ای در محدوده دسترسی شما ثبت نشده است.';return;}b.innerHTML='<table style="width:100%;min-width:720px;border-collapse:collapse"><tr style="background:#f1f7f3"><th>شناسه</th><th>شعبه</th><th>مسئول</th><th>مانده</th><th>اولویت</th><th>امتیاز</th><th>فاصله از اقدام</th><th>وضعیت SLA</th></tr>'+r.items.map(x=>'<tr style="border-top:1px solid #e4ece6"><td>'+debtEsc_(x.id)+'</td><td>'+debtEsc_(x.branch)+'</td><td>'+debtEsc_(x.owner)+'</td><td>'+debtEsc_(x.balance)+'</td><td><b>'+debtEsc_(x.priority.rank)+'</b></td><td>'+debtEsc_(x.priority.score)+'</td><td>'+debtEsc_(x.sla.daysSinceAction)+' روز</td><td>'+debtEsc_(x.sla.level)+'</td></tr>').join('')+'</table>';}).catch(e=>b.textContent='خطا: '+e.message); }
 </script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
@@ -4740,5 +4712,254 @@ window.debtSaveSmartAction=function(){var g=function(id){return (document.getEle
 })();
 </script>
 
+<script id="debt-management-report-runtime">
+(function(){
+ function byId(id){return document.getElementById(id);}
+ function num(v){return Number(v||0).toLocaleString('fa-IR');}
+ function safe(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+ window.debtSaveTargets=function(){var d={action:'debtSaveManagementTargets',portfolio:byId('debt-total-portfolio').value,pastDueTarget:byId('debt-target-pastdue').value,overdueTarget:byId('debt-target-overdue').value,doubtfulTarget:byId('debt-target-doubtful').value,nplTarget:0.4};debtApi_(d).then(function(r){if(!r.success)throw new Error(r.error||'ذخیره اهداف انجام نشد');alert(r.message||'ذخیره شد');window.debtLoadManagementReport();}).catch(function(e){alert(e.message);});};
+ window.debtLoadManagementReport=function(){var box=byId('debt-management-report');if(!box)return;box.textContent='در حال محاسبه گزارش جامع...';debtApi_({action:'debtGetManagementReport'}).then(function(r){if(!r.success)throw new Error(r.error||'خطا');var d=r.report||{},c=d.categories||{};byId('debt-total-portfolio').value=d.totalPortfolio||'';byId('debt-target-pastdue').value=(c.pastDue&&c.pastDue.target)||'';byId('debt-target-overdue').value=(c.overdue&&c.overdue.target)||'';byId('debt-target-doubtful').value=(c.doubtful&&c.doubtful.target)||'';var rows=[['سررسیدگذشته',c.pastDue],['معوق',c.overdue],['مشکوک‌الوصول',c.doubtful]];var h='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px">'+rows.map(function(x){var v=x[1]||{};var pct=Number(v.target)>0?Math.round(Number(v.balance||0)/Number(v.target)*100):null;return '<div style="border:1px solid #dfe9e2;border-radius:8px;padding:10px;background:#fff"><b>'+x[0]+'</b><div>مانده فعلی: '+num(v.balance)+'</div><div>تعداد پرونده: '+num(v.count)+'</div><div>هدف سالانه: '+num(v.target)+'</div><div>نسبت به هدف: '+(pct===null?'هدف ثبت نشده':num(pct)+'٪')+'</div></div>';}).join('')+'</div>';
+ h+='<div style="margin-top:10px;padding:12px;border:1px solid #dfe9e2;border-radius:8px;background:#fff"><b>جمع سه طبقه مطالبات غیرجاری:</b> '+num(d.totalNplBalance)+' ریال<br><b>مبنای کل تسهیلات:</b> '+num(d.totalPortfolio)+' ریال<br><b>هدف NPL:</b> '+num(d.nplTarget)+'٪<br><b>نسبت محاسبه‌شده:</b> '+(d.nplActual===null?'قابل محاسبه نیست؛ مخرج معتبر یا دسترسی استانی موجود نیست':num(Number(d.nplActual).toFixed(3))+'٪')+'<br><b>وضعیت:</b> '+safe(d.nplStatus)+'</div><p style="font-size:11px;color:#667;line-height:1.9">'+safe(d.note||'')+'<br>دامنه گزارش: '+safe(d.scope||'')+'</p>';box.innerHTML=h;}).catch(function(e){box.textContent='خطا در گزارش جامع: '+e.message;});};
+})();
+</script>
+
+<script>
+/* ===== BEGIN: DEBT_REMINDERS_UI_V1 ===== */
+(function(){
+if(window.__drInit)return;window.__drInit=true;
+/*JAL_BEGIN*/
+function div(a,b){return Math.trunc(a/b);}
+function mod(a,b){return a-div(a,b)*b;}
+function jalCal(jy){
+  var br=[-61,9,38,199,426,686,756,818,1111,1181,1210,1635,2060,2097,2192,2262,2324,2394,2456,3178];
+  var bl=br.length,gy=jy+621,leapJ=-14,jp=br[0],jm,jump=0,leap,leapG,march,n,i;
+  if(jy<jp||jy>=br[bl-1])throw new Error('سال نامعتبر');
+  for(i=1;i<bl;i++){jm=br[i];jump=jm-jp;if(jy<jm)break;leapJ=leapJ+div(jump,33)*8+div(mod(jump,33),4);jp=jm;}
+  n=jy-jp;leapJ=leapJ+div(n,33)*8+div(mod(n,33)+3,4);
+  if(mod(jump,33)===4&&jump-n===4)leapJ+=1;
+  leapG=div(gy,4)-div((div(gy,100)+1)*3,4)-150;march=20+leapJ-leapG;
+  if(jump-n<6)n=n-jump+div(jump+4,33)*33;
+  leap=mod(mod(n+1,33)-1,4);if(leap===-1)leap=4;
+  return {leap:leap,gy:gy,march:march};
+}
+function g2d(gy,gm,gd){var d=div((gy+div(gm-8,6)+100100)*1461,4)+div(153*mod(gm+9,12)+2,5)+gd-34840408;d=d-div(div(gy+100100+div(gm-8,6),100)*3,4)+752;return d;}
+function d2g(jdn){var j,i,gd,gm,gy;j=4*jdn+139361631;j=j+div(div(4*jdn+183187720,146097)*3,4)*4-3908;i=div(mod(j,1461),4)*5+308;gd=div(mod(i,153),5)+1;gm=mod(div(i,153),12)+1;gy=div(j,1461)-100100+div(8-gm,6);return {gy:gy,gm:gm,gd:gd};}
+function j2d(jy,jm,jd){var r=jalCal(jy);return g2d(r.gy,3,r.march)+(jm-1)*31-div(jm,7)*(jm-7)+jd-1;}
+function d2j(jdn){var gy=d2g(jdn).gy,jy=gy-621,r=jalCal(jy),j1=g2d(gy,3,r.march),jd,jm,k;k=jdn-j1;if(k>=0){if(k<=185){jm=1+div(k,31);jd=mod(k,31)+1;return {jy:jy,jm:jm,jd:jd};}k-=186;}else{jy-=1;k+=179;if(r.leap===1)k+=1;}jm=7+div(k,30);jd=mod(k,30)+1;return {jy:jy,jm:jm,jd:jd};}
+function toJalaali(gy,gm,gd){return d2j(g2d(gy,gm,gd));}
+function toGregorian(jy,jm,jd){return d2g(j2d(jy,jm,jd));}
+/*JAL_END*/
+var MONTHS=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+var PARTIES=['وام‌گیرنده','ضامن','وام‌گیرنده و ضامن','سایر'];
+var TYPES=['تماس تلفنی','مراجعه حضوری','ارسال پیامک','ارسال اخطاریه','سایر'];
+var RESULTS=['تعهد به پرداخت','پاسخ داده شد - بدون تعهد','پاسخ نداد','شماره نادرست / خاموش','پرداخت انجام شد','امتناع از پرداخت','سایر'];
+function pad(n){return (n<10?'0':'')+n;}
+function todayIso(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function addDays(iso,n){var p=iso.split('-').map(Number),d=new Date(Date.UTC(p[0],p[1]-1,p[2]+n));return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate());}
+function isoToJ(iso){if(!/^\d{4}-\d{2}-\d{2}$/.test(iso||''))return '—';var p=iso.split('-').map(Number),j=toJalaali(p[0],p[1],p[2]);return j.jy+'/'+pad(j.jm)+'/'+pad(j.jd);}
+function jToIso(jy,jm,jd){var g=toGregorian(jy,jm,jd);return g.gy+'-'+pad(g.gm)+'-'+pad(g.gd);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function money(n){n=Number(n||0);return n?n.toLocaleString('en-US')+' ریال':'—';}
+function logged(){try{return !!sessionStorage.getItem('debtSessionToken');}catch(e){return false;}}
+function api(p){try{return debtApi_(p);}catch(e){return Promise.reject(e);}}
+/* انتخاب‌گر تاریخ شمسی: سه منو (سال/ماه/روز) */
+function pickerHtml(id,iso,optional){
+  var cur=toJalaali.apply(null,todayIso().split('-').map(Number)),jy='',jm='',jd='';
+  if(iso){var p=iso.split('-').map(Number),j=toJalaali(p[0],p[1],p[2]);jy=j.jy;jm=j.jm;jd=j.jd;}
+  var s='<span id="'+id+'" style="display:inline-flex;gap:4px">';
+  s+='<select id="'+id+'-y">'+(optional?'<option value="">سال</option>':'');
+  for(var y=cur.jy-1;y<=cur.jy+3;y++)s+='<option value="'+y+'"'+(y===jy?' selected':'')+'>'+y+'</option>';
+  s+='</select><select id="'+id+'-m">'+(optional?'<option value="">ماه</option>':'');
+  for(var m=1;m<=12;m++)s+='<option value="'+m+'"'+(m===jm?' selected':'')+'>'+MONTHS[m-1]+'</option>';
+  s+='</select><select id="'+id+'-d">'+(optional?'<option value="">روز</option>':'');
+  for(var d=1;d<=31;d++)s+='<option value="'+d+'"'+(d===jd?' selected':'')+'>'+d+'</option>';
+  return s+'</select></span>';
+}
+function pickerGet(id){
+  var y=document.getElementById(id+'-y').value,m=document.getElementById(id+'-m').value,d=document.getElementById(id+'-d').value;
+  if(!y&&!m&&!d)return '';
+  if(!y||!m||!d)return 'INVALID';
+  y=+y;m=+m;d=+d;
+  try{var iso=jToIso(y,m,d),p=iso.split('-').map(Number),back=toJalaali(p[0],p[1],p[2]);if(back.jy!==y||back.jm!==m||back.jd!==d)return 'INVALID';return iso;}catch(e){return 'INVALID';}
+}
+/* پنجره */
+function modal(html,id){
+  var old=document.getElementById(id);if(old)old.remove();
+  var m=document.createElement('div');m.id=id;
+  m.style.cssText='position:fixed;inset:0;z-index:2147483000;background:rgba(8,25,16,.6);display:flex;align-items:flex-start;justify-content:center;padding:16px;overflow:auto;direction:rtl;font-family:inherit';
+  m.innerHTML='<div style="width:min(720px,100%);background:#fff;border-radius:16px;padding:18px;box-shadow:0 18px 60px #0005;margin:auto">'+html+'</div>';
+  m.addEventListener('click',function(e){if(e.target===m)m.remove();});
+  document.body.appendChild(m);return m;
+}
+function sel(id,arr,val){return '<select id="'+id+'" style="width:100%;padding:8px">'+arr.map(function(x){return '<option'+(x===val?' selected':'')+'>'+esc(x)+'</option>';}).join('')+'</select>';}
+/* فرم ثبت مکالمه / اقدام */
+window.drOpenCallForm=function(caseId,opts){
+  opts=opts||{};
+  var h='<h3 style="margin:0 0 10px;color:#0a4d2e">ثبت مکالمه / اقدام — پرونده '+esc(caseId)+'</h3>'
+  +(opts.hint?'<p style="background:#fff8e1;padding:8px;border-radius:8px;margin:0 0 10px">'+esc(opts.hint)+'</p>':'')
+  +'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px">'
+  +'<label>مخاطب'+sel('dr-party',PARTIES,'وام‌گیرنده')+'</label>'
+  +'<label>نوع اقدام'+sel('dr-type',TYPES,'تماس تلفنی')+'</label>'
+  +'<label>نتیجه'+sel('dr-result',RESULTS,'پاسخ داده شد - بدون تعهد')+'</label></div>'
+  +'<label style="display:block;margin-top:10px">شرح مکالمه <b style="color:#b00">*</b><textarea id="dr-note" placeholder="خلاصهٔ آنچه گفته شد: دلیل تأخیر، تعهد مشتری، شرایط، توضیحات ضامن..." style="width:100%;min-height:110px;padding:8px;margin-top:4px"></textarea></label>'
+  +'<div id="dr-promise" style="display:none;margin-top:10px;padding:10px;background:#eef7f0;border-radius:10px"><b>وعدهٔ پرداخت</b><div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:10px;align-items:center">تاریخ وعده: '+pickerHtml('dr-pd','',true)+' <input id="dr-amount" type="number" min="0" placeholder="مبلغ وعده (ریال)" style="padding:8px"></div></div>'
+  +'<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center">پیگیری بعدی: '+pickerHtml('dr-fu',addDays(todayIso(),7),true)+' <input id="dr-next" placeholder="اقدام بعدی (اختیاری)" style="padding:8px;flex:1;min-width:160px"></div>'
+  +'<div id="dr-err" style="color:#b00;margin-top:8px"></div>'
+  +'<div style="display:flex;gap:8px;margin-top:12px"><button id="dr-save" style="padding:10px 18px;background:#0a6b3b;color:#fff;border:0;border-radius:8px">ثبت</button><button onclick="document.getElementById(\'dr-call-modal\').remove()" style="padding:10px 18px;background:#eee;border:0;border-radius:8px">انصراف</button></div>';
+  modal(h,'dr-call-modal');
+  var resEl=document.getElementById('dr-result');
+  function tog(){document.getElementById('dr-promise').style.display=resEl.value==='تعهد به پرداخت'?'block':'none';}
+  resEl.addEventListener('change',tog);tog();
+  document.getElementById('dr-save').onclick=function(){
+    var err=document.getElementById('dr-err');err.textContent='';
+    var note=document.getElementById('dr-note').value.trim(),result=resEl.value;
+    if(note.length<5){err.textContent='شرح مکالمه را بنویسید (حداقل ۵ نویسه).';return;}
+    var pd=pickerGet('dr-pd'),fu=pickerGet('dr-fu'),amount=Number(document.getElementById('dr-amount').value||0);
+    if(pd==='INVALID'||fu==='INVALID'){err.textContent='تاریخ انتخاب‌شده معتبر نیست.';return;}
+    if(result==='تعهد به پرداخت'&&!pd){err.textContent='برای تعهد به پرداخت، تاریخ وعده را انتخاب کنید.';return;}
+    if(result!=='تعهد به پرداخت'){pd='';amount=0;}
+    var btn=this;btn.disabled=true;btn.textContent='در حال ثبت...';
+    api({action:'debtSaveCallLog',caseId:caseId,party:document.getElementById('dr-party').value,type:document.getElementById('dr-type').value,result:result,note:note,promiseDate:pd,promiseAmount:amount,followUpDate:fu,nextAction:document.getElementById('dr-next').value,closeTaskId:opts.closeTaskId||''})
+    .then(function(r){if(!r.success)throw new Error(r.error||'خطا');document.getElementById('dr-call-modal').remove();toast(r.message||'ثبت شد');load(false);loadLogs(caseId);})
+    .catch(function(e){btn.disabled=false;btn.textContent='ثبت';err.textContent='ثبت انجام نشد: '+e.message;});
+  };
+};
+function toast(t){var d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;bottom:70px;left:16px;background:#0a6b3b;color:#fff;padding:10px 16px;border-radius:10px;z-index:2147483100;direction:rtl';document.body.appendChild(d);setTimeout(function(){d.remove();},3500);}
+/* یادآورها */
+var state={data:null,ticks:0};
+function beep(){try{var a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=880;g.gain.value=0.05;o.start();setTimeout(function(){o.stop();a.close();},350);}catch(e){}}
+function bell(){
+  var b=document.getElementById('dr-bell');
+  if(!logged()){if(b)b.style.display='none';return;}
+  if(!b){b=document.createElement('button');b.id='dr-bell';b.onclick=function(){window.drOpenReminders();};b.style.cssText='position:fixed;bottom:16px;left:16px;z-index:2147482000;padding:12px 16px;border:0;border-radius:30px;color:#fff;font-size:15px;box-shadow:0 6px 20px #0004;direction:rtl;cursor:pointer';document.body.appendChild(b);}
+  var c=state.data?state.data.counts:{total:0,overdue:0};
+  b.style.display='block';b.textContent='🔔 یادآور ('+(c.total||0)+')';
+  b.style.background=c.overdue>0?'#c62828':c.total>0?'#e68a00':'#0a6b3b';
+  document.title=(c.total>0?'('+c.total+') ':'')+document.title.replace(/^\(\d+\)\s*/,'');
+}
+function load(popup){
+  if(!logged())return Promise.resolve();
+  return api({action:'debtGetReminders',window:2}).then(function(r){
+    if(!r.success)return;state.data=r.data;bell();
+    if(popup&&r.data.counts.total>0){if(r.data.counts.overdue+r.data.counts.today>0)beep();window.drOpenReminders();}
+  }).catch(function(){});
+}
+window.drOpenReminders=function(){
+  var d=state.data;if(!d){load(true);return;}
+  var groups=[['overdue','⛔ گذشته و انجام‌نشده','#fdecea'],['today','🔔 امروز','#fff3e0'],['soon','⏰ نزدیک (تا ۲ روز دیگر)','#fffde7']];
+  var h='<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0;color:#0a4d2e">یادآور وعده‌ها و پیگیری‌ها</h3><button onclick="document.getElementById(\'dr-rem-modal\').remove()" style="border:0;background:#eee;border-radius:8px;padding:6px 12px">بستن</button></div>'
+   +'<p style="margin:6px 0">امروز: '+isoToJ(d.today)+' — '+d.counts.total+' مورد نیازمند اقدام</p>';
+  if(!d.counts.total)h+='<p style="padding:14px;background:#e8f5e9;border-radius:10px">✔ یادآور فعالی ندارید.</p>';
+  groups.forEach(function(g){
+    var items=d.items.filter(function(x){return x.state===g[0];});if(!items.length)return;
+    h+='<h4 style="margin:12px 0 6px">'+g[1]+' ('+items.length+')</h4>';
+    items.forEach(function(x){
+      var tel=(typeof debtTelHref_==='function'&&(x.mobile||x.landline))?'<a href="tel:'+debtTelHref_(x.mobile||x.landline)+'" style="padding:6px 10px;background:#e8f5ec;border-radius:7px;text-decoration:none">📞 تماس</a>':'';
+      h+='<div style="background:'+g[2]+';border-radius:10px;padding:10px;margin-bottom:8px"><div><b>'+esc(x.customer||x.caseId)+'</b> · شعبه '+esc(x.branch)+' · '+(x.kind==='promise'?'وعده پرداخت':'پیگیری')+'</div>'
+       +'<div style="margin:4px 0">موعد: <b>'+isoToJ(x.due)+'</b> ('+(x.days<0?(-x.days)+' روز گذشته':x.days===0?'امروز':x.days+' روز دیگر')+')'+(x.amount?' · مبلغ: '+money(x.amount):'')+'</div>'
+       +'<div style="color:#444;margin-bottom:6px">'+esc(x.note)+'</div>'
+       +'<div style="display:flex;gap:6px;flex-wrap:wrap">'+tel+'<button onclick="drOpenCallForm(\''+esc(x.caseId)+'\',{closeTaskId:\''+esc(x.taskId)+'\',hint:\'ثبت این مکالمه، یادآور فعلی را بسته می‌کند.\'})" style="padding:6px 12px;background:#0a6b3b;color:#fff;border:0;border-radius:7px">ثبت مکالمه</button></div></div>';
+    });
+  });
+  modal(h,'dr-rem-modal');
+};
+/* سوابق مکالمه داخل جزئیات پرونده */
+function loadLogs(caseId){
+  var box=document.getElementById('dr-logs-'+caseId);if(!box)return;
+  api({action:'debtGetCallLogs',caseId:caseId}).then(function(r){
+    if(!r.success)throw new Error(r.error||'خطا');
+    if(!r.items.length){box.innerHTML='<i style="color:#777">هنوز مکالمه‌ای ثبت نشده است.</i>';return;}
+    box.innerHTML=r.items.map(function(x){
+      var dt=(x.time||'').split(' ');var iso=dt[0];
+      return '<div style="border-top:1px solid #e4ece6;padding:8px 0"><b>'+isoToJ(iso)+'</b> '+esc(dt[1]||'')+' · '+esc(x.user)+' · '+esc(x.type)+' با '+esc(x.party)+' → <b>'+esc(x.result)+'</b>'
+        +'<div style="margin:4px 0;white-space:pre-wrap">'+esc(x.note)+'</div>'
+        +(x.promiseDate?'<div>وعده: '+isoToJ(x.promiseDate)+(x.amount?' · '+money(x.amount):'')+'</div>':'')
+        +(x.followUpDate?'<div>پیگیری بعدی: '+isoToJ(x.followUpDate)+(x.nextAction?' — '+esc(x.nextAction):'')+'</div>':'')+'</div>';
+    }).join('');
+  }).catch(function(e){box.textContent='خطا: '+e.message;});
+}
+function inject(){
+  var box=document.getElementById('debt-case-detail');if(!box||!box.firstElementChild||box.querySelector('.dr-tools'))return;
+  var h=box.querySelector('h4'),m=h&&h.textContent.match(/پرونده\s+(\S+)/);if(!m)return;
+  var id=m[1],div0=document.createElement('div');div0.className='dr-tools';
+  div0.style.cssText='border:1px solid #cfe3d5;background:#f4fbf6;border-radius:10px;padding:10px;margin-bottom:10px';
+  div0.innerHTML='<button type="button" style="padding:9px 14px;background:#0a6b3b;color:#fff;border:0;border-radius:8px">📞 ثبت مکالمه / اقدام جدید</button><h5 style="margin:10px 0 4px">سوابق مکالمه (شرح گفتگوها)</h5><div id="dr-logs-'+esc(id)+'">در حال دریافت...</div>';
+  div0.querySelector('button').onclick=function(){window.drOpenCallForm(id);};
+  box.insertBefore(div0,box.firstChild);loadLogs(id);
+}
+new MutationObserver(function(){inject();}).observe(document.body,{childList:true,subtree:true});
+setInterval(function(){
+  bell();
+  if(!logged()){state.data=null;state.ticks=0;return;}
+  var tk=sessionStorage.getItem('debtSessionToken');
+  if(sessionStorage.getItem('drPopupFor')!==tk){sessionStorage.setItem('drPopupFor',tk);load(true);state.ticks=0;return;}
+  if(++state.ticks>=10){state.ticks=0;load(false);}
+},30000);
+setTimeout(function(){if(logged()){var tk=sessionStorage.getItem('debtSessionToken');if(sessionStorage.getItem('drPopupFor')!==tk){sessionStorage.setItem('drPopupFor',tk);load(true);}else load(false);}},2500);
+})();
+/* ===== END: DEBT_REMINDERS_UI_V1 ===== */
+</script>
+<script>
+/* ===== BEGIN: GROWTH_QUALITY_UI_V1 ===== */
+(function(){
+if(window.__gqInit)return;window.__gqInit=true;
+function div(a,b){return Math.trunc(a/b);}function mod(a,b){return a-div(a,b)*b;}
+function jalCal(jy){var br=[-61,9,38,199,426,686,756,818,1111,1181,1210,1635,2060,2097,2192,2262,2324,2394,2456,3178],bl=br.length,gy=jy+621,leapJ=-14,jp=br[0],jm,jump=0,leap,leapG,march,n,i;if(jy<jp||jy>=br[bl-1])throw new Error('x');for(i=1;i<bl;i++){jm=br[i];jump=jm-jp;if(jy<jm)break;leapJ=leapJ+div(jump,33)*8+div(mod(jump,33),4);jp=jm;}n=jy-jp;leapJ=leapJ+div(n,33)*8+div(mod(n,33)+3,4);if(mod(jump,33)===4&&jump-n===4)leapJ+=1;leapG=div(gy,4)-div((div(gy,100)+1)*3,4)-150;march=20+leapJ-leapG;if(jump-n<6)n=n-jump+div(jump+4,33)*33;leap=mod(mod(n+1,33)-1,4);if(leap===-1)leap=4;return {leap:leap,gy:gy,march:march};}
+function g2d(gy,gm,gd){var d=div((gy+div(gm-8,6)+100100)*1461,4)+div(153*mod(gm+9,12)+2,5)+gd-34840408;return d-div(div(gy+100100+div(gm-8,6),100)*3,4)+752;}
+function d2g(jdn){var j,i,gd,gm,gy;j=4*jdn+139361631;j=j+div(div(4*jdn+183187720,146097)*3,4)*4-3908;i=div(mod(j,1461),4)*5+308;gd=div(mod(i,153),5)+1;gm=mod(div(i,153),12)+1;gy=div(j,1461)-100100+div(8-gm,6);return {gy:gy,gm:gm,gd:gd};}
+function d2j(jdn){var gy=d2g(jdn).gy,jy=gy-621,r=jalCal(jy),j1=g2d(gy,3,r.march),jd,jm,k;k=jdn-j1;if(k>=0){if(k<=185){jm=1+div(k,31);jd=mod(k,31)+1;return {jy:jy,jm:jm,jd:jd};}k-=186;}else{jy-=1;k+=179;if(r.leap===1)k+=1;}jm=7+div(k,30);jd=mod(k,30)+1;return {jy:jy,jm:jm,jd:jd};}
+function pad(n){return (n<10?'0':'')+n;}
+function jfmt(iso){if(!/^\d{4}-\d{2}-\d{2}/.test(iso||''))return '—';var p=iso.slice(0,10).split('-').map(Number),j=d2j(g2d(p[0],p[1],p[2]));return j.jy+'/'+pad(j.jm)+'/'+pad(j.jd);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function num(n){return Number(n||0).toLocaleString('en-US');}
+function pct(x){return x===null||x===undefined?'—':Math.round(x*100)+'٪';}
+function tok(){try{return sessionStorage.getItem('growthToken')||'';}catch(e){return '';}}
+function url(){return window.SCRIPT_URL||(typeof SCRIPT_URL!=='undefined'?SCRIPT_URL:'');}
+function call(action){return fetch(url(),{method:'POST',body:JSON.stringify({action:action,token:tok(),growthToken:tok()})}).then(function(r){return r.json();});}
+function beep(){try{var a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=700;g.gain.value=0.05;o.start();setTimeout(function(){o.stop();a.close();},300);}catch(e){}}
+function modal(html){var old=document.getElementById('gq-modal');if(old)old.remove();var m=document.createElement('div');m.id='gq-modal';m.style.cssText='position:fixed;inset:0;z-index:2147483000;background:rgba(8,25,16,.6);display:flex;justify-content:center;padding:16px;overflow:auto;direction:rtl;font-family:inherit';m.innerHTML='<div style="width:min(900px,100%);background:#fff;border-radius:16px;padding:18px;box-shadow:0 18px 60px #0005;margin:auto">'+html+'</div>';m.addEventListener('click',function(e){if(e.target===m)m.remove();});document.body.appendChild(m);}
+function card(t,v,sub,color){return '<div style="background:#f6faf7;border:1px solid #dbe8df;border-radius:12px;padding:10px;border-top:4px solid '+(color||'#0a6b3b')+'"><div style="font-size:12px;color:#555">'+t+'</div><div style="font-size:20px;font-weight:bold;margin:4px 0">'+v+'</div><div style="font-size:11px;color:#777">'+(sub||'')+'</div></div>';}
+var last=null;
+function render(d){
+  var s=d.summary,h='<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0;color:#0a4d2e">شاخص‌های عملکرد مدیریت کسب‌وکار</h3><button onclick="document.getElementById(\'gq-modal\').remove()" style="border:0;background:#eee;border-radius:8px;padding:6px 12px">بستن</button></div><p style="margin:6px 0;color:#555">امروز: '+jfmt(d.today)+' — محدودهٔ داده‌ها بر اساس سطح دسترسی شما</p>';
+  h+='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px">'
+   +card('پرونده‌های باز',num(s.open),'از '+num(s.total)+' پرونده')
+   +card('ظرفیت پرونده‌های باز (تومان)',num(s.potentialOpen),'جمع ظرفیت احتمالی')
+   +card('ارزش وزنی قیف (تومان)',num(s.weightedPipeline),'ظرفیت × احتمال مرحله','#1565c0')
+   +card('ارزش محقق‌شده (تومان)',num(s.valueDone),'جذب + حفظ/احیا مستند','#2e7d32')
+   +card('نرخ موفقیت',pct(s.winRate),s.won+' موفق / '+s.lost+' ناموفق')
+   +card('اثربخشی ظرفیت',pct(s.captureRatio),'ارزش محقق‌شده ÷ کل ظرفیت')
+   +card('میانگین چرخهٔ موفقیت',s.avgCycleDays===null?'—':s.avgCycleDays+' روز','از ایجاد تا تحقق')
+   +card('هشدار انضباط',num(s.overdue+s.stagnant+s.noOwner),s.overdue+' مهلت گذشته · '+s.stagnant+' راکد · '+s.noOwner+' بی‌مسئول',s.overdue?'#c62828':'#e68a00')
+   +'</div>';
+  var max=Math.max.apply(null,d.funnel.map(function(f){return f.count;}).concat([1]));
+  h+='<h4 style="margin:14px 0 6px">قیف مراحل (تعداد پرونده و احتمال تحقق هر مرحله)</h4>'+d.funnel.map(function(f){return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0"><div style="width:190px;font-size:13px">'+esc(f.stage)+'</div><div style="flex:1;background:#eef3ef;border-radius:6px;height:18px"><div style="width:'+Math.round(f.count/max*100)+'%;background:'+(f.prob>=1?'#2e7d32':f.prob===0?'#9e9e9e':'#1b8a5a')+';height:18px;border-radius:6px"></div></div><div style="width:70px;font-size:12px">'+f.count+' · '+Math.round(f.prob*100)+'٪</div></div>';}).join('');
+  h+='<h4 style="margin:14px 0 6px">پرونده‌های نیازمند اقدام ('+d.alerts.length+')</h4>';
+  if(!d.alerts.length)h+='<p style="padding:10px;background:#e8f5e9;border-radius:10px">✔ پروندهٔ عقب‌افتاده‌ای وجود ندارد.</p>';
+  d.alerts.forEach(function(a){var col=a.priority==='A'?'#fdecea':a.priority==='B'?'#fff3e0':'#fffde7';h+='<div style="background:'+col+';border-radius:10px;padding:8px;margin-bottom:6px"><b>'+esc(a.name)+'</b> · '+esc(a.stage)+' · شعبه '+esc(a.branch)+' · مسئول: '+esc(a.owner||'تعیین نشده')+' <span style="float:left;background:#fff;border-radius:6px;padding:2px 8px">اولویت پیشنهادی '+a.priority+' ('+a.score+')</span><div style="margin-top:4px;color:#444">'+a.reasons.map(esc).join(' — ')+(a.due?' — موعد: '+jfmt(a.due):'')+' — ظرفیت: '+num(a.potential)+' تومان</div></div>';});
+  if(d.role!=='employee'){
+    h+='<h4 style="margin:14px 0 6px">عملکرد مسئولان پیگیری</h4><div style="overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:13px"><tr style="background:#f1f7f3"><th>مسئول</th><th>باز</th><th>موفق</th><th>ناموفق</th><th>ارزش محقق‌شده</th><th>مهلت گذشته</th><th>راکد</th><th>انضباط پیگیری</th></tr>'
+     +d.leaderboard.map(function(o){return '<tr style="border-top:1px solid #e4ece6;text-align:center"><td>'+esc(o.owner)+'</td><td>'+o.open+'</td><td>'+o.won+'</td><td>'+o.lost+'</td><td>'+num(o.value)+'</td><td>'+o.overdue+'</td><td>'+o.stagnant+'</td><td><b>'+o.discipline+'</b></td></tr>';}).join('')+'</table></div>';
+  }
+  if(d.duplicates&&d.duplicates.length)h+='<h4 style="margin:14px 0 6px">⚠ پرونده‌های احتمالاً تکراری (نام یکسان)</h4>'+d.duplicates.map(function(g){return '<div style="background:#fff8e1;border-radius:8px;padding:6px;margin-bottom:4px">'+g.map(function(x){return esc(x.name)+' ('+esc(x.id)+'، شعبه '+esc(x.branch)+'، '+esc(x.stage)+')';}).join(' ≈ ')+'</div>';}).join('');
+  h+='<p style="margin-top:14px;font-size:12px;color:#666;background:#f6f6f6;padding:8px;border-radius:8px">مبنا: قیف فروش وزنی (Weighted Pipeline) با احتمال تحقق هر مرحله، نرخ موفقیت = موفق ÷ (موفق + ناموفق)، «راکد» یعنی بیش از ۱۴ روز بدون اقدام، «انضباط پیگیری» = ۱۰۰ − ۱۵×(مهلت گذشته) − ۸×(راکد). اولویت پیشنهادی از ظرفیت، مرحله و فوریت مهلت محاسبه می‌شود. ثبت «تحقق» فقط با مبلغ مستند توسط رئیس شعبه/مدیر ممکن است.</p>';
+  modal(h);
+}
+window.gqOpen=function(){call('growthCaseReport').then(function(r){if(!r.success)throw new Error(r.error||'خطا');last=r.data;render(r.data);}).catch(function(e){alert('دریافت شاخص‌ها ناموفق بود: '+e.message);});};
+function btn(){
+  var b=document.getElementById('gq-btn');
+  if(!tok()){if(b)b.style.display='none';return;}
+  if(!b){b=document.createElement('button');b.id='gq-btn';b.onclick=window.gqOpen;b.style.cssText='position:fixed;bottom:16px;right:16px;z-index:2147482000;padding:12px 16px;border:0;border-radius:30px;color:#fff;background:#1565c0;font-size:15px;box-shadow:0 6px 20px #0004;direction:rtl;cursor:pointer';document.body.appendChild(b);}
+  b.style.display='block';var n=last?last.summary.overdue+last.summary.dueSoon:0;b.textContent='📊 شاخص‌های کسب‌وکار'+(n?' ('+n+')':'');b.style.background=last&&last.summary.overdue?'#c62828':'#1565c0';
+}
+function check(){
+  if(!tok())return;var t=tok();
+  call('growthCaseReport').then(function(r){if(!r.success)return;last=r.data;btn();if(sessionStorage.getItem('gqPopupFor')!==t){sessionStorage.setItem('gqPopupFor',t);if(r.data.summary.overdue+r.data.summary.dueSoon>0){beep();render(r.data);}}}).catch(function(){});
+}
+setInterval(function(){btn();},5000);
+setTimeout(check,3000);setInterval(function(){if(tok())check();},300000);
+})();
+/* ===== END: GROWTH_QUALITY_UI_V1 ===== */
+</script>
 </body>
 </html>
